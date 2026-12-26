@@ -14,7 +14,7 @@ sitemap: false
 
 ## Papers
 {% for paper in site.publications %}{% if paper.detail_page %}
-- [{{ paper.title }}]({{ paper.url | absolute_url }}): {{ paper.description }} DOI: {{ paper.doi }}.
+- [{{ paper.title }}]({{ paper.url | absolute_url }}): {{ paper.description }} {% if paper.ssrn_id %}[SSRN preprint {{ paper.ssrn_id }}]({{ paper.paper_url }}) · [PDF]({{ paper.pdf | absolute_url }}){% elsif paper.doi %}DOI: {{ paper.doi }}.{% endif %}
 {% endif %}{% endfor %}
 
 ## Existing software

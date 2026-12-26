@@ -1,0 +1,21 @@
+---
+layout: publication
+---
+<div class="publication-summary">
+  <p>SSRN preprint · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %d, %Y" }}</time></p>
+  <nav class="publication-actions" aria-label="Paper resources">
+    <a class="btn" href="{{ page.pdf | relative_url }}">Read PDF</a>
+    <a class="btn" href="{{ page.paper_url }}">SSRN {{ page.ssrn_id }}</a>
+    <a class="btn" href="{{ page.bibtex_url | relative_url }}">BibTeX</a>
+  </nav>
+</div>
+
+<h2 id="abstract">Abstract</h2>
+<p>{{ page.abstract | escape }}</p>
+
+{{ content }}
+
+<h2 id="citation">Citation</h2>
+<p>{{ page.author_list | array_to_sentence_string | escape }} ({{ page.publication_year }}).
+  <em>{{ page.title | escape }}</em>. <a href="{{ page.paper_url }}">SSRN {{ page.ssrn_id }}</a>.</p>
+<p><a href="{{ '/publications/' | relative_url }}">Back to all publications</a></p>

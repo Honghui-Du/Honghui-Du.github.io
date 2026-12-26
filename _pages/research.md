@@ -24,6 +24,12 @@ A differentiable observation layer connects simulated states to particle measure
 
 [JAX-MPM (2026)](/publication/jax-mpm/) · [Code](https://github.com/IntelligentMechanicsLab/JAX-MPM)
 
+## Physical verification for generative design
+
+A sound barrier can pass every sampled frequency check and still transmit too much sound between samples. We study how such missed violations affect two decisions in generative design. At inference time, we examine how the number of proposed designs affects the reliability of the final selection. During training, we compare ways to spend a limited verification budget on designs for acoustic isolation and beam sizing.
+
+[Screening at inference time (2026)](/publication/sparse-physical-verification/) · [Choosing training labels (2026)](/publication/verification-labels/)
+
 ## Physics-informed learning for porous-media flow
 
 Density-driven convection governs the mixing of dissolved CO₂ and brine in geological carbon storage. We investigated physics-informed neural networks for the coupled flow and transport equations in a two-dimensional homogeneous porous medium. Fourier-feature embeddings represent spatial variation, and sequential training over time intervals follows the evolution of convective fingers. Comparisons with stabilized finite element solutions examine how the neural approximation captures concentration fields and flow statistics across different convection regimes.

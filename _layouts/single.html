@@ -34,7 +34,9 @@ layout: default
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
         
-        {% if page.detail_page %}
+        {% if page.ssrn_id %}
+          <p class="publication-authors">{{ page.author_list | join: ", " | escape }}</p>
+        {% elsif page.detail_page %}
           <p class="page__date">Research article · {{ page.publication_year }}</p>
         {% elsif page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>

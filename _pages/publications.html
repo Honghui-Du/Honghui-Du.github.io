@@ -20,12 +20,21 @@ author_profile: true
             <h3><a href="{{ post.paper_url }}">{{ post.title }}</a></h3>
           {% endif %}
           <p class="publication__description">{{ post.description }}</p>
-          <p class="publication__authors"><strong>Authors:</strong> {{ post.authors }}</p>
+          <p class="publication__authors"><strong>Authors:</strong> {% if post.authors %}{{ post.authors }}{% else %}{{ post.author_list | join: ", " | escape }}{% endif %}</p>
           {% if post.journal %}
             <p class="publication__journal"><strong>Journal:</strong> {{ post.journal }}{% if post.publication_year %}, {{ post.publication_year }}{% endif %}</p>
+          {% elsif post.ssrn_id %}
+            <p class="publication__journal">SSRN preprint · {{ post.publication_year }}</p>
           {% endif %}
           <div class="publication__links">
-            {% if post.detail_page %}<a class="btn btn-secondary" href="{{ post.url | relative_url }}">Overview &amp; results</a>{% endif %}
+            {% if post.ssrn_id %}
+              <a class="btn btn-secondary" href="{{ post.url | relative_url }}">Abstract</a>
+              <a class="btn btn-secondary" href="{{ post.pdf | relative_url }}">PDF</a>
+              <a class="btn btn-secondary" href="{{ post.paper_url }}">SSRN</a>
+              <a class="btn btn-secondary" href="{{ post.bibtex_url | relative_url }}">BibTeX</a>
+            {% elsif post.detail_page %}
+              <a class="btn btn-secondary" href="{{ post.url | relative_url }}">Overview &amp; results</a>
+            {% endif %}
             {% for link in post.links %}
               <a class="btn btn-secondary" href="{{ link.url }}">{{ link.name }}</a>
             {% endfor %}

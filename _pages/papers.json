@@ -14,10 +14,16 @@ sitemap: false
       "journal": {{ paper.journal | jsonify }},
       "doi": {{ paper.doi | jsonify }},
       "url": {{ paper.url | absolute_url | jsonify }},
-      "journal_url": {{ paper.paper_url | jsonify }},
+      "journal_url": {% if paper.journal %}{{ paper.paper_url | jsonify }}{% else %}null{% endif %},
       "bibtex": {{ paper.bibtex_url | absolute_url | jsonify }},
       "code": {{ paper.code | jsonify }},
+      {% if paper.ssrn_id %}
+      "ssrn_id": {{ paper.ssrn_id | jsonify }},
+      "pdf": {{ paper.pdf | absolute_url | jsonify }},
+      "preprint": {{ paper.paper_url | jsonify }}
+      {% else %}
       "preprint": {{ paper.preprint | jsonify }}
+      {% endif %}
     }{% unless forloop.last %},{% endunless %}{% endfor %}
   ]
 }

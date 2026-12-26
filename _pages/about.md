@@ -50,6 +50,12 @@ In addition, I am always active in exploring more fields (including LLM fine tun
 </div>
 
 
+## Preprints
+------
+{% for paper in site.publications reversed %}{% if paper.layout == "preprint" %}
+- [{{ paper.title }}]({{ paper.url | relative_url }}) · [PDF]({{ paper.pdf | relative_url }}) · [SSRN]({{ paper.paper_url }})
+{% endif %}{% endfor %}
+
 ## Work Experience
 ------
 
